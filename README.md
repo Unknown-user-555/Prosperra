@@ -1,6 +1,6 @@
-# 🪙 Prosperra — Spare Change Auto-Invest
+﻿# 🪙 Kuverra — Spare Change Auto-Invest
 
-> **Turn every UPI transaction into a micro-investment.** Prosperra rounds up your daily spends to the nearest ₹10 and automatically invests the difference — building wealth effortlessly, one chai at a time.
+> **Turn every UPI transaction into a micro-investment.** Kuverra rounds up your daily spends to the nearest ₹10 and automatically invests the difference — building wealth effortlessly, one chai at a time.
 
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
@@ -50,11 +50,11 @@
 ## 📂 Project Structure
 
 ```
-prosperra/
+kuverra/
 ├── src/
 │   ├── components/
 │   │   ├── dashboard/       # Dashboard widgets & data cards
-│   │   ├── prosperra/       # Landing page sections (Hero, CTA, etc.)
+│   │   ├── kuverra/       # Landing page sections (Hero, CTA, etc.)
 │   │   └── ui/              # shadcn/ui component library
 │   ├── hooks/               # Custom React hooks (useMarketData, etc.)
 │   ├── lib/                 # API client & utilities
@@ -89,8 +89,8 @@ prosperra/
 
 ### 1. Clone the repo
 ```bash
-git clone https://github.com/Unknown-user-555/Prosperra.git
-cd Prosperra
+git clone https://github.com/Unknown-user-555/Kuverra.git
+cd Kuverra
 ```
 
 ### 2. Install dependencies

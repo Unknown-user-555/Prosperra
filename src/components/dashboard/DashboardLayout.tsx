@@ -1,8 +1,7 @@
-import { ReactNode, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+﻿import { ReactNode, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
-  Receipt,
   PieChart,
   Search,
   LogOut,
@@ -11,9 +10,9 @@ import {
   ChevronLeft,
   User,
 } from "lucide-react";
-import { logoutUser, getStoredUser } from "@/lib/api";
-import BrandLogo from "@/components/prosperra/BrandLogo";
-import ThemeToggle from "@/components/prosperra/ThemeToggle";
+import { useAuth } from "@/context/AuthContext";
+import BrandLogo from "@/components/kuverra/BrandLogo";
+import ThemeToggle from "@/components/kuverra/ThemeToggle";
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -21,22 +20,17 @@ interface DashboardLayoutProps {
 
 const NAV_ITEMS = [
   { path: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { path: "/transactions", label: "Transactions", icon: Receipt },
   { path: "/portfolio", label: "Portfolio", icon: PieChart },
   { path: "/stocks", label: "Stock Search", icon: Search },
 ];
 
 const DashboardLayout = ({ children }: DashboardLayoutProps) => {
   const location = useLocation();
-  const navigate = useNavigate();
+  const { user, logout } = useAuth();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const user = getStoredUser();
 
-  const handleLogout = () => {
-    logoutUser();
-    navigate("/login", { replace: true });
-  };
+  const handleLogout = () => logout();
 
   const currentPage =
     NAV_ITEMS.find((item) => location.pathname.startsWith(item.path))?.label ||
@@ -67,7 +61,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           <BrandLogo className="h-7 w-7 shrink-0" />
           {!collapsed && (
             <span className="font-display text-lg font-bold tracking-tighter gradient-text truncate">
-              Prosperra
+              Kuverra
             </span>
           )}
           <button

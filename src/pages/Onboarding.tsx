@@ -1,9 +1,9 @@
-import { useMemo, useState } from "react";
+﻿import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Shield, Wallet, Zap } from "lucide-react";
-import Navbar from "@/components/prosperra/Navbar";
-import Footer from "@/components/prosperra/Footer";
-import DashboardPreview from "@/components/prosperra/DashboardPreview";
+import Navbar from "@/components/kuverra/Navbar";
+import Footer from "@/components/kuverra/Footer";
+import DashboardPreview from "@/components/kuverra/DashboardPreview";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 type StepId = "connect" | "rules" | "firstRoundUp";

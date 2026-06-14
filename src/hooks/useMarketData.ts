@@ -1,5 +1,5 @@
-// src/hooks/useMarketData.ts
-// ─── React hooks for consuming market data from the Prosperra backend ────────
+﻿// src/hooks/useMarketData.ts
+// ─── React hooks for consuming market data from the Kuverra backend ────────
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import {

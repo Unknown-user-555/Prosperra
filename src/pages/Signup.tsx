@@ -1,9 +1,10 @@
-import { useState, useMemo } from "react";
+﻿import { useState, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, User, Mail, Phone, Lock, ArrowRight, Loader2, Check, X } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { signupUser } from "@/lib/api";
-import BrandLogo from "@/components/prosperra/BrandLogo";
+import { useAuth } from "@/context/AuthContext";
+import BrandLogo from "@/components/kuverra/BrandLogo";
 
 const PASSWORD_CRITERIA = [
   { key: "length", label: "At least 8 characters", test: (p: string) => p.length >= 8 },
@@ -24,6 +25,7 @@ const getStrengthInfo = (passed: number) => {
 const Signup = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { login } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -84,6 +86,7 @@ const Signup = () => {
     setIsLoading(true);
     try {
       const result = await signupUser(formData);
+      if (result.data) login(result.data);
       toast({
         title: "Welcome to Properra!",
         description: result.message,

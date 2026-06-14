@@ -1,17 +1,17 @@
 import { useMemo, useState } from "react";
-import Navbar from "@/components/prosperra/Navbar";
-import HeroSection from "@/components/prosperra/HeroSection";
-import ProblemSection from "@/components/prosperra/ProblemSection";
-import HowItWorksSection from "@/components/prosperra/HowItWorksSection";
-import MarketDataSection from "@/components/prosperra/MarketDataSection";
-import AIEngineSection from "@/components/prosperra/AIEngineSection";
-import CalculatorSection from "@/components/prosperra/CalculatorSection";
-import SpareChangeDemo from "@/components/prosperra/SpareChangeDemo";
-import SecuritySection from "@/components/prosperra/SecuritySection";
-import DashboardPreview from "@/components/prosperra/DashboardPreview";
-import SocialProofSection from "@/components/prosperra/SocialProofSection";
-import FinalCTASection from "@/components/prosperra/FinalCTASection";
-import Footer from "@/components/prosperra/Footer";
+import Navbar from "@/components/kuverra/Navbar";
+import HeroSection from "@/components/kuverra/HeroSection";
+import ProblemSection from "@/components/kuverra/ProblemSection";
+import HowItWorksSection from "@/components/kuverra/HowItWorksSection";
+import MarketDataSection from "@/components/kuverra/MarketDataSection";
+import AIEngineSection from "@/components/kuverra/AIEngineSection";
+import CalculatorSection from "@/components/kuverra/CalculatorSection";
+import SpareChangeDemo from "@/components/kuverra/SpareChangeDemo";
+import SecuritySection from "@/components/kuverra/SecuritySection";
+import DashboardPreview from "@/components/kuverra/DashboardPreview";
+import SocialProofSection from "@/components/kuverra/SocialProofSection";
+import FinalCTASection from "@/components/kuverra/FinalCTASection";
+import Footer from "@/components/kuverra/Footer";
 
 const Index = () => {
   const [calcDaily, setCalcDaily] = useState(20);

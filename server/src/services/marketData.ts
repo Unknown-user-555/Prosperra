@@ -66,7 +66,7 @@ async function fetchTwelveData(
     throw new Error(`Twelve Data API error: HTTP ${response.status}`);
   }
 
-  const data = await response.json();
+  const data: any = await response.json();
 
   // Twelve Data returns { status: "error", message: "..." } on failure
   if (data.status === "error") {

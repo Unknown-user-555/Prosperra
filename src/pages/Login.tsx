@@ -1,13 +1,15 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Mail, Lock, ArrowRight, Loader2 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { loginUser } from "@/lib/api";
-import BrandLogo from "@/components/prosperra/BrandLogo";
+import { useAuth } from "@/context/AuthContext";
+import BrandLogo from "@/components/kuverra/BrandLogo";
 
 const Login = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { login } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -48,6 +50,7 @@ const Login = () => {
     setIsLoading(true);
     try {
       const result = await loginUser(formData);
+      if (result.data) login(result.data);
       toast({
         title: "Welcome back!",
         description: result.message,

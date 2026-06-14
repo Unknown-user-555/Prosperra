@@ -141,7 +141,7 @@ router.get("/indicator", async (req: Request, res: Response) => {
     let data;
     if (isIndian(exch)) {
       // For Indian stocks, get history and calculate indicators locally
-      const history = await getIndianHistory(sym, "3mo", exch);
+      const history: any = await getIndianHistory(sym, "3mo", exch);
       const closePrices = (history.values || [])
         .map((v: any) => parseFloat(v.close))
         .filter((v: number) => !isNaN(v));

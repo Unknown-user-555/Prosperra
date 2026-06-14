@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo, useEffect, useRef } from "react";
+﻿import { useState, useCallback, useMemo, useEffect, useRef } from "react";
 import {
   PieChart,
   Pie,
@@ -338,7 +338,7 @@ const SpareChangeDemo = () => {
                       </div>
                       <div>
                         <p className="text-xs font-display font-bold text-foreground">
-                          Prosperra Pay
+                          Kuverra Pay
                         </p>
                         <div className="flex items-center gap-1">
                           <span className="relative flex h-1.5 w-1.5">

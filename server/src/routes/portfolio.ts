@@ -15,14 +15,8 @@ router.get("/", protect, async (req: AuthRequest, res: Response): Promise<void> 
     const userId = new mongoose.Types.ObjectId(req.user!.id);
 
     // Get or create allocation
-    let allocation = await PortfolioAllocation.findOne({ userId }).lean();
-    if (!allocation) {
-      allocation = {
-        stocks: 50,
-        gold: 30,
-        crypto: 20,
-      } as any;
-    }
+    const dbAllocation = await PortfolioAllocation.findOne({ userId }).lean();
+    const alloc = dbAllocation ?? { stocks: 50, gold: 30, crypto: 20 };
 
     // Investment history
     const batches = await RoundUp.find({ userId })
@@ -45,9 +39,9 @@ router.get("/", protect, async (req: AuthRequest, res: Response): Promise<void> 
       success: true,
       data: {
         allocation: {
-          stocks: allocation.stocks,
-          gold: allocation.gold,
-          crypto: allocation.crypto,
+          stocks: alloc.stocks,
+          gold: alloc.gold,
+          crypto: alloc.crypto,
         },
         portfolio: {
           totalInvested: Math.round(totalInvested * 100) / 100,

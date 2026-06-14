@@ -1,9 +1,9 @@
-// Default to same-origin `/api` (useful when backend is co-hosted).
+﻿// Default to same-origin `/api` (useful when backend is co-hosted).
 // For deployments where the backend is hosted separately, set `VITE_API_BASE_URL`.
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
 
 /**
- * API client for the Prosperra backend.
+ * API client for the Kuverra backend.
  * Handles JSON requests, automatic token attachment, and error parsing.
  */
 
@@ -84,7 +84,7 @@ async function apiRequest<T = any>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<ApiResponse<T>> {
-  const token = localStorage.getItem("prosperra_token");
+  const token = localStorage.getItem("kuverra_token");
 
   const headers: HeadersInit = {
     "Content-Type": "application/json",
@@ -114,6 +114,10 @@ async function apiRequest<T = any>(
   }
 
   if (!response.ok) {
+    // Expired / invalid token — fire a global event so AuthContext can log out
+    if (response.status === 401) {
+      window.dispatchEvent(new Event("auth:logout"));
+    }
     throw new Error(data.message || "Something went wrong");
   }
 
@@ -135,8 +139,8 @@ export async function signupUser(userData: {
 
   // Store token on successful signup
   if (result.data?.token) {
-    localStorage.setItem("prosperra_token", result.data.token);
-    localStorage.setItem("prosperra_user", JSON.stringify(result.data.user));
+    localStorage.setItem("kuverra_token", result.data.token);
+    localStorage.setItem("kuverra_user", JSON.stringify(result.data.user));
   }
 
   return result;
@@ -153,8 +157,8 @@ export async function loginUser(credentials: {
 
   // Store token on successful login
   if (result.data?.token) {
-    localStorage.setItem("prosperra_token", result.data.token);
-    localStorage.setItem("prosperra_user", JSON.stringify(result.data.user));
+    localStorage.setItem("kuverra_token", result.data.token);
+    localStorage.setItem("kuverra_user", JSON.stringify(result.data.user));
   }
 
   return result;
@@ -167,12 +171,12 @@ export async function getCurrentUser(): Promise<
 }
 
 export function logoutUser(): void {
-  localStorage.removeItem("prosperra_token");
-  localStorage.removeItem("prosperra_user");
+  localStorage.removeItem("kuverra_token");
+  localStorage.removeItem("kuverra_user");
 }
 
 export function getStoredUser(): AuthData["user"] | null {
-  const stored = localStorage.getItem("prosperra_user");
+  const stored = localStorage.getItem("kuverra_user");
   if (!stored) return null;
   try {
     return JSON.parse(stored);
@@ -182,7 +186,7 @@ export function getStoredUser(): AuthData["user"] | null {
 }
 
 export function isAuthenticated(): boolean {
-  return !!localStorage.getItem("prosperra_token");
+  return !!localStorage.getItem("kuverra_token");
 }
 
 // ─── Dashboard API ───────────────────────────────────────────────────────────

@@ -1,4 +1,4 @@
-import express from "express";
+﻿import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
@@ -62,7 +62,7 @@ app.use("/api/market", marketRoutes);
 app.get("/api/health", (_req, res) => {
   res.json({
     success: true,
-    message: "Prosperra API is running",
+    message: "Kuverra API is running",
     dbConnected,
     timestamp: new Date().toISOString(),
   });
@@ -95,7 +95,7 @@ async function connectDB() {
 
 // Start the HTTP server immediately (so the proxy never gets an empty response)
 app.listen(PORT, () => {
-  console.log(`🚀 Prosperra API server running on port ${PORT}`);
+  console.log(`🚀 Kuverra API server running on port ${PORT}`);
   console.log(`   Health check: http://localhost:${PORT}/api/health`);
 });
 

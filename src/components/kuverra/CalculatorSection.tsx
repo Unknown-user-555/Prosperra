@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+﻿import { useEffect, useMemo, useRef, useState } from "react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import type { AssetMixItem } from "@/components/prosperra/DashboardPreview";
+import type { AssetMixItem } from "@/components/kuverra/DashboardPreview";
 
 export type CalculatorInputs = {
   daily: number;

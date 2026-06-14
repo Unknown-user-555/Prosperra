@@ -36,10 +36,8 @@ router.post(
       const totalAmount = pending.reduce((sum, t) => sum + t.roundUp, 0);
 
       // Get user's allocation (or default)
-      let allocation = await PortfolioAllocation.findOne({ userId }).lean();
-      if (!allocation) {
-        allocation = { stocks: 50, gold: 30, crypto: 20 } as any;
-      }
+      const dbAllocation = await PortfolioAllocation.findOne({ userId }).lean();
+      const alloc = dbAllocation ?? { stocks: 50, gold: 30, crypto: 20 };
 
       // Create round-up batch
       const batch = await RoundUp.create({
@@ -47,9 +45,9 @@ router.post(
         totalAmount: Math.round(totalAmount * 100) / 100,
         transactionIds: pending.map((t) => t._id),
         allocation: {
-          stocks: allocation.stocks,
-          gold: allocation.gold,
-          crypto: allocation.crypto,
+          stocks: alloc.stocks,
+          gold: alloc.gold,
+          crypto: alloc.crypto,
         },
         investedAt: new Date(),
         status: "invested",

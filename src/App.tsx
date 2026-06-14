@@ -1,16 +1,16 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+﻿import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { ThemeProvider } from "@/components/prosperra/ThemeProvider";
+import { ThemeProvider } from "@/components/kuverra/ThemeProvider";
 import AuthGuard from "@/components/dashboard/AuthGuard";
+import { AuthProvider } from "@/context/AuthContext";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import Index from "./pages/Index.tsx";
 import Signup from "./pages/Signup.tsx";
 import Login from "./pages/Login.tsx";
 import Dashboard from "./pages/Dashboard.tsx";
-import Transactions from "./pages/Transactions.tsx";
 import Portfolio from "./pages/Portfolio.tsx";
 import StockSearch from "./pages/StockSearch.tsx";
 import Onboarding from "./pages/Onboarding.tsx";
@@ -25,6 +25,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <AuthProvider>
           <Routes>
             {/* Public routes */}
             <Route path="/" element={<Index />} />
@@ -39,16 +40,6 @@ const App = () => (
                 <AuthGuard>
                   <DashboardLayout>
                     <Dashboard />
-                  </DashboardLayout>
-                </AuthGuard>
-              }
-            />
-            <Route
-              path="/transactions"
-              element={
-                <AuthGuard>
-                  <DashboardLayout>
-                    <Transactions />
                   </DashboardLayout>
                 </AuthGuard>
               }
@@ -77,6 +68,7 @@ const App = () => (
             {/* Catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </AuthProvider>
         </BrowserRouter>
       </TooltipProvider>
     </ThemeProvider>

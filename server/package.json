@@ -1,7 +1,7 @@
 {
-  "name": "prosperra-server",
+  "name": "kuverra-server",
   "version": "1.0.0",
-  "description": "Prosperra backend API server",
+  "description": "Kuverra backend API server",
   "main": "dist/index.js",
   "scripts": {
     "dev": "npx tsx watch src/index.ts",
