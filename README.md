@@ -1,6 +1,12 @@
-﻿# 🪙 Kuverra — Spare Change Auto-Invest
+# Prosperra — Spare Change Investing Prototype
 
-> **Turn every UPI transaction into a micro-investment.** Kuverra rounds up your daily spends to the nearest ₹10 and automatically invests the difference — building wealth effortlessly, one chai at a time.
+This repository contains the prototype previously named **Kuverra**; that legacy
+name remains in parts of the code and package metadata. This project does not
+have a hosted demo; use the local setup below.
+
+> **Prototype:** Explore rounding daily spending to the nearest ₹10 and allocating
+> the difference to a simulated investing workflow. This README does not establish
+> an operational bank-debit or brokerage integration.
 
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
@@ -15,7 +21,7 @@
 
 | Feature | Description |
 |---------|-------------|
-| 🔄 **Auto Round-Ups** | Every transaction is rounded up (₹93 → ₹100), and ₹7 gets invested |
+| 🔄 **Auto Round-Ups** | Demonstrates round-up allocation (₹93 → ₹100, ₹7 difference) |
 | 📊 **Live Dashboard** | Real-time portfolio tracking with interactive charts (Recharts) |
 | 📈 **Stock Search** | Search & analyze Indian (NSE/BSE) and global stocks with live data |
 | 💼 **Portfolio Management** | Custom allocation across equities, ETFs, and mutual funds |
@@ -50,7 +56,7 @@
 ## 📂 Project Structure
 
 ```
-kuverra/
+Prosperra/
 ├── src/
 │   ├── components/
 │   │   ├── dashboard/       # Dashboard widgets & data cards
@@ -89,8 +95,8 @@ kuverra/
 
 ### 1. Clone the repo
 ```bash
-git clone https://github.com/Unknown-user-555/Kuverra.git
-cd Kuverra
+git clone https://github.com/dishitabuilds/Prosperra.git
+cd Prosperra
 ```
 
 ### 2. Install dependencies
@@ -164,11 +170,12 @@ npm run test:watch
 ## 🙋‍♀️ Author
 
 **Dishitaba Chudasama**
-- GitHub: [@Unknown-user-555](https://github.com/Unknown-user-555)
+- GitHub: [@dishitabuilds](https://github.com/dishitabuilds)
 - B.Tech CSE Student | Full-Stack Developer
 
 ---
 
 ## 📄 License
 
-This project is open-source and available under the [MIT License](LICENSE).
+No license file is currently committed in this repository. Confirm the intended
+license before redistributing the source.
